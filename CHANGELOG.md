@@ -1,5 +1,9 @@
 # Scrollkeeper
 
+## 1.4.4
+
+- Fixed: Scrollkeeper could leave the game's chat code "tainted" (errors when whispering, Battle.net ones especially), because it opened the chat box itself. Now whisper buttons print the name as a link: click it to whisper, and Scrollkeeper's message is filled in for you. Shift-click links go into the chat box only when it's already open.
+
 ## 1.4.3
 
 Thanks to **Magnus Magoo** for testing the board, Doorways and Fellow Mages with us, **Navacado** for the tutorial idea, and **Count Turbo** for saying "DO IT!" to the board!
