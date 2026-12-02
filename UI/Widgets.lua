@@ -9,6 +9,65 @@ local L = SK.L
 
 SK.UI = {}
 
+------------------------------------------------------------------------
+-- Chat without taint. On Forever the chat code works with secret values,
+-- and when addon code opens the chat box (ChatFrame_OpenChat) or calls
+-- ChatEdit_InsertLink, the game's own chat code later runs "tainted" and
+-- breaks (seen with Battle.net whispers). So Scrollkeeper never opens the
+-- chat box: it only adds text to a box that's already open, and for a
+-- whisper it prints the name as a link: clicking it makes the GAME open
+-- the whisper, and then our message is put in that box.
+------------------------------------------------------------------------
+
+-- Put text (a link, a name) where you're typing: one of our boxes, or the
+-- open chat box. Nothing open: say so. Returns true if it went in.
+function SK.ChatInsert(text)
+    if type(text) ~= "string" or text == "" then return false end
+    local focus = GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus()
+    if focus and focus.Insert and focus.IsVisible and focus:IsVisible() then focus:Insert(text) return true end
+    local box = ChatEdit_GetActiveWindow and ChatEdit_GetActiveWindow()
+    if box and box.Insert then box:Insert(text) return true end
+    SK.Print(L["open the chat box first (Enter), then shift-click again."])
+    return false
+end
+
+-- A player link in chat: clicking it starts a whisper (the game's own way).
+function SK.WhisperLink(name)
+    return ("|cffff80ff|Hplayer:%s|h[%s]|h|r"):format(name, (name:gsub("%-.*$", "")))
+end
+
+-- Offer a whisper: the name as a link, and (optional) the message that
+-- will be filled in when you click it, shown in full first.
+local pendingWhisper
+function SK.OfferWhisper(target, text)
+    if type(target) ~= "string" or target == "" then return end
+    pendingWhisper = text and { target = target:lower(), text = text, at = GetTime and GetTime() or 0 } or nil
+    if text then
+        SK.Print(L["click %s to whisper them. This message is filled in for you, then press Enter to send it:"]:format(SK.WhisperLink(target)))
+        if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage("|cffff80ff" .. text .. "|r") end
+    else
+        SK.Print(L["click %s to whisper them."]:format(SK.WhisperLink(target)))
+    end
+end
+
+-- The game opened a whisper (you clicked the link): fill in our message.
+local function FillWhisper(name)
+    local want = pendingWhisper
+    if not (want and type(name) == "string") then return end
+    if (GetTime and GetTime() or 0) - want.at > 300 then pendingWhisper = nil return end
+    local short = function(n) return (n:lower():gsub("%-.*$", "")) end
+    if short(name) ~= short(want.target) then return end
+    pendingWhisper = nil
+    C_Timer.After(0, function()
+        local box = ChatEdit_GetActiveWindow and ChatEdit_GetActiveWindow()
+        if box and box.Insert then box:Insert(want.text) end
+    end)
+end
+if hooksecurefunc then
+    if ChatFrame_SendTell then hooksecurefunc("ChatFrame_SendTell", FillWhisper) end
+    if type(ChatFrameUtil) == "table" and ChatFrameUtil.SendTell then hooksecurefunc(ChatFrameUtil, "SendTell", FillWhisper) end
+end
+
 local BAR_TEXTURE = "Interface\\TargetingFrame\\UI-StatusBar"
 
 -- Colors used across the panel, as { red, green, blue }.

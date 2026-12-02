@@ -688,7 +688,7 @@ local function Build()
     window.whisper = Button(window, WHISPER or L["Whisper"], 70, function()
         local p = Current()
         local name = p and SK.BoardWhisperName(p)
-        if name and ChatFrame_OpenChat then ChatFrame_OpenChat("/w " .. name .. " ") end
+        if name then SK.OfferWhisper(name) end
     end, L["Whisper the author. Only works on your own ruleset."])
     window.whisper:SetPoint("TOPLEFT", window.reply, "BOTTOMLEFT", -4, -8)
     window.hide = Button(window, L["Hide post"], 70, function()
@@ -1046,7 +1046,7 @@ local function ShowDetail(p, replies)
                 b:SetScript("OnLeave", function() GameTooltip:Hide() end)
                 b:SetScript("OnClick", function(self)
                     local link = C_Item and select(2, SK.Try(C_Item.GetItemInfo, self.itemID))
-                    if link and IsModifiedClick and IsModifiedClick("CHATLINK") and ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
+                    if link and IsModifiedClick and IsModifiedClick("CHATLINK") then SK.ChatInsert(link) end
                 end)
                 state.items[i] = b
             end

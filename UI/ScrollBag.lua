@@ -1263,10 +1263,7 @@ function SK.ShowBagRowMenu(row)
     items[#items + 1] = { gap = true }
     items[#items + 1] = { text = L["Link in chat"], run = function()
         local link = C_Item and select(2, SK.Try(C_Item.GetItemInfo, e.itemID))
-        if link and ChatEdit_InsertLink then
-            if ChatFrame_OpenChat and not (ChatEdit_GetActiveWindow and ChatEdit_GetActiveWindow()) then ChatFrame_OpenChat("") end
-            ChatEdit_InsertLink(link)
-        end
+        if link then SK.ChatInsert(link) end
     end }
 
     SK.BagMenuDraw(menu, e.name or "", items)
@@ -1461,7 +1458,7 @@ local function Row(i)
             SK.ShowBagRowMenu(self)
         elseif IsModifiedClick and IsModifiedClick("CHATLINK") then
             local link = C_Item and select(2, SK.Try(C_Item.GetItemInfo, e.itemID))
-            if link and ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
+            if link then SK.ChatInsert(link) end
         end
     end)
     rows[i] = r

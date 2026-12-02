@@ -763,13 +763,11 @@ local function RoomToInvite()
     return leader and size < 5 or false
 end
 
--- Show the whole whisper in chat (only you see it: the chat box is too
--- narrow to read it), then open the chat box with it, ready to send.
+-- Show the whole whisper in chat (only you see it), with their name as a
+-- link: clicking it opens the whisper (the game does, see SK.OfferWhisper)
+-- with this text filled in, ready to send.
 local function OpenWhisper(target, text)
-    if not ChatFrame_OpenChat then return end
-    SK.Print(L["whisper to %s, press Enter to send it (or Escape to cancel):"]:format(Net.ShortName(target)))
-    if DEFAULT_CHAT_FRAME then DEFAULT_CHAT_FRAME:AddMessage("|cffff80ff" .. text .. "|r") end
-    ChatFrame_OpenChat(("/w %s %s"):format(target, text))
+    SK.OfferWhisper(target, text)
 end
 
 local Ask
@@ -1583,7 +1581,7 @@ local function Build()
     countButton:SetScript("OnClick", function()
         if not (IsModifiedClick and IsModifiedClick("CHATLINK")) then return end
         local link = C_Item and select(2, SK.Try(C_Item.GetItemInfo, SK.LIMINAL_PASSAGE))
-        if link and ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
+        if link then SK.ChatInsert(link) end
     end)
 
     -- Places
