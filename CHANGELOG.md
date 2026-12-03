@@ -2,6 +2,9 @@
 
 ## 1.4.4
 
+- Board: checking the dev team's signatures now runs a little at a time, so opening a busy board no longer makes the game stutter.
+- Board: the category list scrolls when there are many (the old limit of 12 is gone), in the board and when writing a post.
+- Board: "Remove my reactions" in a post's menu takes back all of yours at once.
 - Fixed: Scrollkeeper could leave the game's chat code "tainted" (errors when whispering, Battle.net ones especially), because it opened the chat box itself. Now whisper buttons print the name as a link: click it to whisper, and Scrollkeeper's message is filled in for you. Shift-click links go into the chat box only when it's already open.
 
 ## 1.4.3

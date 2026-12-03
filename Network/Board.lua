@@ -68,7 +68,6 @@ for i, c in ipairs(SK.BOARD_CATEGORIES) do c.order = i; BUILT_IN[#BUILT_IN + 1] 
 local KEEP_ALWAYS = { notice = true, general = true }
 local BY_CODE, BY_KEY, DECODE = {}, {}, {}
 for _, c in ipairs(BUILT_IN) do DECODE[c.code] = c.key end
-local CAT_MAX = 12   -- categories in the list, at most
 local BUILT_IN_KEY = {}
 for _, c in ipairs(BUILT_IN) do BUILT_IN_KEY[c.key] = true end
 
@@ -698,9 +697,27 @@ local function CheckNext()
     -- (Remembered by signature AND text: a real signature on other text is no good.)
     local id = item.sig .. "\n" .. item.text
     if checked[id] == nil then
+        -- The math runs a little each frame (it pauses itself), so it never
+        -- runs too long in one go.
         local key = SK.Ed25519.FromBase64(SK.BOARD_MOD_KEY)
         local sig = SK.Ed25519.FromBase64(item.sig)
-        checked[id] = (sig and key and SK.Ed25519.Verify(sig, item.text, key)) and true or false
+        if not (sig and key) then checked[id] = false
+        else
+            local work = coroutine.create(function() return SK.Ed25519.VerifyInSteps(sig, item.text, key) end)
+            local function Step()
+                local ok, result = coroutine.resume(work)
+                if ok and coroutine.status(work) ~= "dead" then
+                    C_Timer.After(0, function() SK.Safely("board check", Step) end)
+                    return
+                end
+                SK.Ed25519.DoneSteps()
+                checked[id] = ok and result and true or false
+                if checked[id] then SK.Safely("signed", item.ok) end
+                C_Timer.After(0.2, function() SK.Safely("board check", CheckNext) end)
+            end
+            Step()
+            return
+        end
     end
     if checked[id] then SK.Safely("signed", item.ok) end
     C_Timer.After(0.2, function() SK.Safely("board check", CheckNext) end)
@@ -772,7 +789,6 @@ function SK.BoardAddCategory(name, mineOnly, key)
     name = Clean(name, 24)
     if name == "" then return false, L["give the category a name."] end
     if not key then
-        if #SK.BOARD_CATEGORIES >= CAT_MAX then return false, L["that's the most categories the board can show."] end
         key = ("x%05x"):format(math.random(0, 0xFFFFF))
     end
     return SK.BoardMod("cat", key, mineOnly and "m" or "", name)
@@ -935,6 +951,23 @@ function SK.BoardReact(id, emoji)
     SK.Send("BOARD_CHANGED")
     if SK.Track then SK.Track("board.react") end
     return true
+end
+
+-- Take back all your reactions on a post (doesn't count toward the daily limit).
+function SK.BoardClearMyReactions(id)
+    local list = Board().reactions[id]
+    if not list then return 0 end
+    local guid, now, n = MyGUID(), Now(), 0
+    for key, r in pairs(list) do
+        if type(r) == "table" and r.guid == guid and r.on then
+            local off = { guid = guid, e = r.e, on = false, at = math.max(now, (r.at or 0) + 1), name = MyAuthor() }
+            list[key] = off
+            SendReaction(id, off)
+            n = n + 1
+        end
+    end
+    if n > 0 then SK.Send("BOARD_CHANGED") end
+    return n
 end
 
 -- A post's reactions: { [emoji] = { count, names = {...} } }, and yours

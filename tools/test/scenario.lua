@@ -1221,6 +1221,7 @@ if SK.isMage then
   for _, e in ipairs((SK.StashList())) do if e.favorite then firstRow = e.itemID end end
   local bagWin = ScrollkeeperBagFrame
   if bagWin then bagWin._shown = true; local bad = CheckBounds(bagWin); print("BOUNDS", "ScrollBagFull", #bad == 0 and "ok" or (#bad .. " outside")) end
+  SK.ShowBagShowMenu()
   print("BAGFAV", firstRow, SK.IsFavorite(277489))
   SK.ToggleFavorite(277489)
   -- sell at a vendor: two Odd Melon stacks (3 and 5), keep 1 -> sell the 3, split 4 off the 5
@@ -1581,7 +1582,7 @@ end
 -- BOARD MOD: only messages signed with the team's key count
 do
   local function RunTimers()
-    for _ = 1, 20 do
+    for _ = 1, 400 do
       local list = TIMERS; TIMERS = {}
       if #list == 0 then break end
       for _, t in ipairs(list) do pcall(t) end
@@ -1774,6 +1775,9 @@ do
   local c2, m2 = SK.BoardReactions(p and p.id or "")
   print("REACT", p ~= nil, ok1, c1.fire and c1.fire.count, m1.fire, "| both:", cB.fire and cB.fire.count, cB.heart and cB.heart.count, mB.fire, mB.heart,
     "| fire back:", ok2, c2.fire, m2.fire, c2.heart and c2.heart.count, "errors:", #ScrollkeeperDB.errors)
+  local cleared = p and SK.BoardClearMyReactions(p.id)
+  local _, m3 = SK.BoardReactions(p and p.id or "")
+  print("REACTCLEAR", cleared, next(m3) == nil)
 end
 
 -- PACK: a packed message is unpacked into each message; old peers stop packing

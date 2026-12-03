@@ -789,6 +789,7 @@ L["Pick any, or none. Only when you have a scroll to fix it."] = "Elige cualquie
 L["Also in combat"] = "También en combate"
 L["So you know if it runs out mid-fight."] = "Para saber si se acaba en mitad de un combate."
 L["Pop-ups in combat too"] = "Avisos también en combate"
+L["Remove my reactions"] = "Quitar mis reacciones"
 L["open the chat box first (Enter), then shift-click again."] = "abre primero el chat (Intro) y vuelve a hacer Mayús-clic."
 L["click %s to whisper them."] = "haz clic en %s para susurrarle."
 L["click %s to whisper them. This message is filled in for you, then press Enter to send it:"] = "haz clic en %s para susurrarle. Este mensaje se rellena por ti; luego pulsa Intro para enviarlo:"

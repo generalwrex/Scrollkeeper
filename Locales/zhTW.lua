@@ -786,6 +786,7 @@ L["Pick any, or none. Only when you have a scroll to fix it."] = "任選，或�
 L["Also in combat"] = "戰鬥中也提醒"
 L["So you know if it runs out mid-fight."] = "這樣戰鬥中途消失時你也會知道。"
 L["Pop-ups in combat too"] = "戰鬥中也彈窗"
+L["Remove my reactions"] = "移除我的回應"
 L["open the chat box first (Enter), then shift-click again."] = "請先打開聊天框（Enter），再按住Shift點擊。"
 L["click %s to whisper them."] = "點擊%s來密語。"
 L["click %s to whisper them. This message is filled in for you, then press Enter to send it:"] = "點擊%s來密語。下面的訊息會自動填好，然後按Enter發送："
