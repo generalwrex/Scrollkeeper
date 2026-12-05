@@ -39,6 +39,7 @@ SK.CREDITS = {
 SK.LINKS = {
     { "CurseForge", "https://www.curseforge.com/wow/addons/scrollkeeper" },
     { "Report a bug", "https://www.curseforge.com/wow/addons/scrollkeeper/comments" },
+    { "Discord", "https://discord.gg/FcyJtQF74K" },
 }
 
 ------------------------------------------------------------------------
@@ -481,7 +482,8 @@ local function AboutPage(content)
     end
     y = y - 8
     _, h = TextBlock(content, y, L["|cffffd100/sk bug|r  copy a bug report if something goes wrong.\n"]
-        .. L["Paste it in the CurseForge comments (Report a bug, above)."])
+        .. L["Paste it in the CurseForge comments or in Scrollkeeper's #bugs on Discord (links above)."]
+        .. "\n" .. L["Help, ideas and chat: Scrollkeeper's own section on the Mortarworks Discord."])
     y = y - h - 16
     local team = { "|cffffd100" .. L["Dev team"] .. "|r" }
     for _, member in ipairs(SK.TEAM or {}) do

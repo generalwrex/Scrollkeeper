@@ -2,6 +2,7 @@
 
 ## 1.4.4
 
+- New: Scrollkeeper has a home on the Mortarworks Discord, with its own #help and #bugs. The link is in /sk options > About and /sk about.
 - Board: checking the dev team's signatures now runs a little at a time, so opening a busy board no longer makes the game stutter.
 - Board: the category list scrolls when there are many (the old limit of 12 is gone), in the board and when writing a post.
 - Board: "Remove my reactions" in a post's menu takes back all of yours at once.

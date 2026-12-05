@@ -129,4 +129,6 @@ BetterBags, AdiBags, Baganator, Bagnon and ArkInventory (Scroll Bag sections and
 
 ## Helping out
 
+Help, ideas and chat: Scrollkeeper has its own section (#help and #bugs) on the [Mortarworks Discord](https://discord.gg/FcyJtQF74K), where I'm generalwrex (Natop in game). Bugs can still go to the [comments](https://www.curseforge.com/wow/addons/scrollkeeper/comments) or [GitHub Issues](https://github.com/generalwrex/Scrollkeeper/issues).
+
 It's new, so stuff will break. If it does, type `/sk bug`, write what you were doing on the first line, and paste it in the [comments](https://www.curseforge.com/wow/addons/scrollkeeper/comments). Ideas go there too!

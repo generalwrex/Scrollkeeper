@@ -138,6 +138,9 @@ Nothing is automatic: every cast is one click from the player.
 
 ## Help improve Scrollkeeper
 
+- **Help and chat:** Scrollkeeper has its own section (#help and #bugs) on the
+  [Mortarworks Discord](https://discord.gg/FcyJtQF74K), where I'm generalwrex (Natop in game).
+  Bugs can also go to [GitHub Issues](https://github.com/generalwrex/Scrollkeeper/issues).
 - **Found a bug?** Type `/sk bug` in game, copy the report, and post it in the
   [comments on CurseForge](https://www.curseforge.com/wow/addons/scrollkeeper/comments).
 - **Like it?** You can [buy me a coffee](https://donorbox.org/generalwrex). Totally optional.
