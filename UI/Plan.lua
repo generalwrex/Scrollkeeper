@@ -339,7 +339,7 @@ local function RefreshAuctionHouse()
             SK.Track("plan.item")
             if IsModifiedClick and IsModifiedClick("CHATLINK") then
                 local link = C_Item and select(2, SK.Try(C_Item.GetItemInfo, self.itemID))
-                if link and ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
+                if link then SK.ChatInsert(link) end
                 return
             end
             SK.ShowOnAuctionHouse(self.itemID)

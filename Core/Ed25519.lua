@@ -283,6 +283,9 @@ local function PackPoint(p)
     return r
 end
 
+-- The board's checking coroutine, while it runs (pauses only happen in it).
+local pausing = nil
+
 local function ScalarMult(p, q, s)
     Set(p[1], gf0); Set(p[2], gf1); Set(p[3], gf1); Set(p[4], gf0)
     for i = 255, 0, -1 do
@@ -291,6 +294,9 @@ local function ScalarMult(p, q, s)
         PointAdd(q, p)
         PointAdd(p, p)
         CSwap(p, q, b)
+        -- Inside a coroutine (the board's checks), pause every 16 bits so one
+        -- check spreads over several frames instead of running too long.
+        if i % 16 == 0 and pausing and coroutine.running() == pausing then coroutine.yield() end
     end
 end
 
@@ -484,5 +490,14 @@ end
 
 function E.Sha512(s) return Str(Sha512(Bytes(s))) end
 E.ToBase64, E.FromBase64 = ToBase64, FromBase64
+
+-- Verify a little at a time: call it inside a coroutine and it yields as it goes.
+-- (No pcall here: Lua 5.1 can't pause through one. The caller resumes it
+-- with coroutine.resume, which catches errors, then calls E.DoneSteps.)
+function E.VerifyInSteps(sig, msg, key)
+    pausing = coroutine.running()
+    return E.Verify(sig, msg, key)
+end
+function E.DoneSteps() pausing = nil end
 
 SK.Ed25519 = E

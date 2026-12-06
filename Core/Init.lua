@@ -27,7 +27,7 @@ end
 SK.name = ADDON_NAME
 -- The packager fills in the real version from the git tag. A copy run
 -- straight from the repo has no tag, so it reports the version below.
-SK.version = "1.4.3"
+SK.version = "1.4.4"
 
 -- Translations (see Core/Locale.lua and the Locales folder). Set up here,
 -- in the first file, so every other file can use SK.L right away: any text
@@ -294,6 +294,7 @@ local DEFAULTS = {
     bagShowMissing = true,   -- ...scrolls you have none of yet, in their categories (orange)
     bagShowTooHigh = true,   -- ...ones your level is too low for (red)
     bagShowOutleveled = true, -- ...ones from tiers you're past (gray)
+    bagShowOtherWeapons = true, -- ...imbues for weapons not in your main hand
     bagSetAside = true,      -- ...imbues for a weapon you don't own are "set aside", not extra
     bagWeaponAlert = true,   -- ...new weapon: say which imbues for it wait in your bank or mail
     bagChatStatus = true,    -- ...the "deciphered:" chat line says keep, extra or set aside

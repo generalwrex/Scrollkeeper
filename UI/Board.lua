@@ -185,8 +185,16 @@ local function BuildCompose()
     local cancel = Button(c, CANCEL or L["Cancel"], 80, function() c:Hide() end)
     cancel:SetPoint("RIGHT", c.post, "LEFT", -6, 0)
 
+    -- Two rows show; more scroll (the dev team can add any number).
+    c.catScroll = CreateFrame("ScrollFrame", nil, c, "UIPanelScrollFrameTemplate")
+    c.catScroll:SetPoint("TOPLEFT", 14, -36)
+    c.catScroll:SetSize(372, 54)
+    c.catHolder = CreateFrame("Frame", nil, c.catScroll)
+    c.catHolder:SetSize(372, 54)
+    c.catScroll:SetScrollChild(c.catHolder)
+
     function c:LayoutCats()
-        local x, y, n = 18, -38, 0
+        local x, y, n = 4, -2, 0
         for _, b in ipairs(self.cats) do b:Hide() end
         for _, cat in ipairs(SK.BOARD_CATEGORIES) do
             -- Editing: the category stays what it was.
@@ -195,7 +203,7 @@ local function BuildCompose()
                 n = n + 1
                 local b = self.cats[n]
                 if not b then
-                    b = Button(self, "", 0, function(btn) self.cat = btn.key; self:Refresh() end)
+                    b = Button(self.catHolder, "", 0, function(btn) self.cat = btn.key; self:Refresh() end)
                     b:SetScript("OnClick", function(btn) self.cat = btn.key; self:Refresh() end)
                     self.cats[n] = b
                 end
@@ -203,18 +211,14 @@ local function BuildCompose()
                 b:SetText(L[cat.name])
                 local width = math.max(70, ((b:GetFontString() and b:GetFontString():GetStringWidth()) or 60) + 20)
                 b:SetWidth(width)
-                if x + width > 400 then x, y = 18, y - 26 end
+                if x + width > 368 then x, y = 4, y - 26 end
                 b:ClearAllPoints()
                 b:SetPoint("TOPLEFT", x, y)
                 x = x + width + 4
                 b:Show()
             end
         end
-        -- More than two rows: push the rest down.
-        local extra = math.max(0, (-38 - y) - 26)
-        self.titleLabel:SetPoint("TOPLEFT", 18, -98 - extra)
-        self.bodyBox:SetPoint("TOPLEFT", 16, -122 - extra)
-        self:SetHeight(262 + extra)
+        self.catHolder:SetHeight(math.max(54, -y + 26))
     end
 
     function c:Refresh()
@@ -459,11 +463,27 @@ function SK.BoardLayoutCategories()
     for _, cat in ipairs(SK.BOARD_CATEGORIES) do cats[#cats + 1] = cat end
     cats[#cats + 1] = { key = "mine", name = "Your posts" }
     local team = SK.BoardIAmTeam and SK.BoardIAmTeam()
+    -- The list scrolls when there are more than fit.
+    if not state.catScroll then
+        state.catScroll = CreateFrame("ScrollFrame", nil, window, "UIPanelScrollFrameTemplate")
+        state.catScroll:SetPoint("TOPLEFT", window.catHeader, "BOTTOMLEFT", 0, -4)
+        state.catHolder = CreateFrame("Frame", nil, state.catScroll)
+        state.catScroll:SetScrollChild(state.catHolder)
+    end
+    local MAX_ROWS = 11
+    local scrolling = #cats > MAX_ROWS
+    local width = scrolling and CAT_W - 22 or CAT_W
+    local listH = math.min(#cats, MAX_ROWS) * 24
+    state.catScroll:SetSize(width, listH)
+    state.catHolder:SetSize(width, #cats * 24)
+    local bar = rawget(state.catScroll, "ScrollBar")
+    if type(bar) == "table" and bar.SetShown then bar:SetShown(scrolling) end
+    if not scrolling and state.catScroll.SetVerticalScroll then state.catScroll:SetVerticalScroll(0) end
     for _, b in ipairs(window.catButtons) do b:Hide() end
     for i, cat in ipairs(cats) do
         local b = window.catButtons[i]
         if not b then
-            b = CreateFrame("Button", nil, window)
+            b = CreateFrame("Button", nil, state.catHolder)
             b:SetSize(CAT_W, 22)
             b:RegisterForClicks("LeftButtonUp", "RightButtonUp")
             b.bg = b:CreateTexture(nil, "BACKGROUND")
@@ -505,8 +525,9 @@ function SK.BoardLayoutCategories()
         end
         b.cat, b.key = cat, cat.key
         b.label:SetText(L[cat.name])
+        b:SetWidth(width)
         b:ClearAllPoints()
-        b:SetPoint("TOPLEFT", window.catHeader, "BOTTOMLEFT", 0, -4 - (i - 1) * 24)
+        b:SetPoint("TOPLEFT", state.catHolder, "TOPLEFT", 0, -(i - 1) * 24)
         b:Show()
     end
     -- Dev team: add a category.
@@ -517,13 +538,13 @@ function SK.BoardLayoutCategories()
             end, L["Dev team: add a board category for everyone (signed, like pins)."])
         end
         state.addCatButton:ClearAllPoints()
-        state.addCatButton:SetPoint("TOPLEFT", window.catHeader, "BOTTOMLEFT", 2, -4 - #cats * 24 - 4)
+        state.addCatButton:SetPoint("TOPLEFT", window.catHeader, "BOTTOMLEFT", 2, -4 - listH - 4)
         state.addCatButton:Show()
     elseif state.addCatButton then
         state.addCatButton:Hide()
     end
     window.rules:ClearAllPoints()
-    window.rules:SetPoint("TOPLEFT", window.catHeader, "BOTTOMLEFT", 6, -4 - #cats * 24 - 8 - (team and 28 or 0))
+    window.rules:SetPoint("TOPLEFT", window.catHeader, "BOTTOMLEFT", 6, -4 - listH - 8 - (team and 28 or 0))
     -- The picked category is gone: back to All.
     if picked.cat and picked.cat ~= "mine" then
         local found
@@ -688,7 +709,7 @@ local function Build()
     window.whisper = Button(window, WHISPER or L["Whisper"], 70, function()
         local p = Current()
         local name = p and SK.BoardWhisperName(p)
-        if name and ChatFrame_OpenChat then ChatFrame_OpenChat("/w " .. name .. " ") end
+        if name then SK.OfferWhisper(name) end
     end, L["Whisper the author. Only works on your own ruleset."])
     window.whisper:SetPoint("TOPLEFT", window.reply, "BOTTOMLEFT", -4, -8)
     window.hide = Button(window, L["Hide post"], 70, function()
@@ -895,6 +916,10 @@ local function ReplyMenu(anchor, r)
         if r.parent == "" then text = SK.PlainText(r.title or "") .. "\n\n" .. text end
         SK.ShowTextBox(L["Copy text"], text)
     end }
+    local _, myReactions = SK.BoardReactions(r.id)
+    if next(myReactions) then
+        entries[#entries + 1] = { text = L["Remove my reactions"], func = function() SK.BoardClearMyReactions(r.id) end }
+    end
     if r.parent == "" and not SK.BoardIsMine(r) then
         local on = SK.BoardFollowing(r.id)
         entries[#entries + 1] = { text = on and L["Unfollow"] or L["Follow (ping me about replies)"], func = function() SK.BoardFollow(r.id, not on) end }
@@ -1046,7 +1071,7 @@ local function ShowDetail(p, replies)
                 b:SetScript("OnLeave", function() GameTooltip:Hide() end)
                 b:SetScript("OnClick", function(self)
                     local link = C_Item and select(2, SK.Try(C_Item.GetItemInfo, self.itemID))
-                    if link and IsModifiedClick and IsModifiedClick("CHATLINK") and ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
+                    if link and IsModifiedClick and IsModifiedClick("CHATLINK") then SK.ChatInsert(link) end
                 end)
                 state.items[i] = b
             end

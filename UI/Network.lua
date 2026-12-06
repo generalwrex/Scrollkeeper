@@ -155,7 +155,7 @@ function SK.UI.CreateScrollList(host, width, visibleRows, twoLine)
             if not self.itemID and self.onClick then self.onClick(button) return end
             if not (self.itemID and IsModifiedClick and IsModifiedClick("CHATLINK")) then return end
             local link = C_Item and select(2, SK.Try(C_Item.GetItemInfo, self.itemID))
-            if link and ChatEdit_InsertLink then ChatEdit_InsertLink(link) end
+            if link then SK.ChatInsert(link) end
         end)
         return row
     end
@@ -531,11 +531,9 @@ function SK.UI.CreateNetworkPane(host, left, top, width, userRows, oddsRows)
                         -- On another class: Shift-click gives their mage's
                         -- name (that's who you'd mail scrolls to).
                         if peer.altName and SK.AltMailName then name = SK.AltMailName(entry.sender) or name end
-                        local box = GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus()
-                        if box and box.Insert then box:Insert(name)
-                        elseif ChatEdit_InsertLink then ChatEdit_InsertLink(name) end
-                    elseif ChatFrame_OpenChat then
-                        ChatFrame_OpenChat("/w " .. name .. " ")
+                        SK.ChatInsert(name)
+                    else
+                        SK.OfferWhisper(name)
                     end
                 end
             end

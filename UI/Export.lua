@@ -404,7 +404,7 @@ function SK.ShowBugReport()
     local last = errors[#errors]
     local issueTitle = last and ("[Bug] " .. tostring(last.where) .. ": " .. tostring(last.error):gsub("^.-:%d+: ", ""):sub(1, 70))
         or "[Bug] "
-    Show(L["Scrollkeeper Bug Report"], L["Select all, Ctrl+C, and paste it in a comment on CurseForge"], SK.BugReportText(),
+    Show(L["Scrollkeeper Bug Report"], L["Select all, Ctrl+C, and post it in #bugs on Discord or as a GitHub issue"], SK.BugReportText(),
         L["Write what you were doing on the first line, then copy it."], issueTitle)
 end
 

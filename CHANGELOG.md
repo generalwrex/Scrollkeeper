@@ -1,5 +1,18 @@
 # Scrollkeeper
 
+## 1.4.4
+
+> New: Scrollkeeper has a home on the Mortarworks Discord, with its own #help and #bugs (link in /sk about).
+> Fixed: whispering from Scrollkeeper no longer causes chat errors (Battle.net ones especially).
+> The board no longer stutters when it opens, and you can take back all your reactions at once.
+
+- New: Scrollkeeper has a home on the Mortarworks Discord, with its own #help and #bugs. The link is in /sk options > About and /sk about.
+- Bug reports now go to #bugs on the Discord or GitHub Issues instead of the CurseForge comments (Report a bug in /sk options > About opens GitHub Issues).
+- Board: checking the dev team's signatures now runs a little at a time, so opening a busy board no longer makes the game stutter.
+- Board: the category list scrolls when there are many (the old limit of 12 is gone), in the board and when writing a post.
+- Board: "Remove my reactions" in a post's menu takes back all of yours at once.
+- Fixed: Scrollkeeper could leave the game's chat code "tainted" (errors when whispering, Battle.net ones especially), because it opened the chat box itself. Now whisper buttons print the name as a link: click it to whisper, and Scrollkeeper's message is filled in for you. Shift-click links go into the chat box only when it's already open.
+
 ## 1.4.3
 
 Thanks to **Magnus Magoo** for testing the board, Doorways and Fellow Mages with us, **Navacado** for the tutorial idea, and **Count Turbo** for saying "DO IT!" to the board!
