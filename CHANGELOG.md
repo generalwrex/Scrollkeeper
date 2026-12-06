@@ -2,7 +2,12 @@
 
 ## 1.4.4
 
+> New: Scrollkeeper has a home on the Mortarworks Discord, with its own #help and #bugs (link in /sk about).
+> Fixed: whispering from Scrollkeeper no longer causes chat errors (Battle.net ones especially).
+> The board no longer stutters when it opens, and you can take back all your reactions at once.
+
 - New: Scrollkeeper has a home on the Mortarworks Discord, with its own #help and #bugs. The link is in /sk options > About and /sk about.
+- Bug reports now go to #bugs on the Discord or GitHub Issues instead of the CurseForge comments (Report a bug in /sk options > About opens GitHub Issues).
 - Board: checking the dev team's signatures now runs a little at a time, so opening a busy board no longer makes the game stutter.
 - Board: the category list scrolls when there are many (the old limit of 12 is gone), in the board and when writing a post.
 - Board: "Remove my reactions" in a post's menu takes back all of yours at once.

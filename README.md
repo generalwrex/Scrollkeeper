@@ -140,12 +140,10 @@ Nothing is automatic: every cast is one click from the player.
 
 - **Help and chat:** Scrollkeeper has its own section (#help and #bugs) on the
   [Mortarworks Discord](https://discord.gg/FcyJtQF74K), where I'm generalwrex (Natop in game).
-  Bugs can also go to [GitHub Issues](https://github.com/generalwrex/Scrollkeeper/issues).
-- **Found a bug?** Type `/sk bug` in game, copy the report, and post it in the
-  [comments on CurseForge](https://www.curseforge.com/wow/addons/scrollkeeper/comments).
+- **Found a bug?** Type `/sk bug` in game, copy the report, and post it in #bugs on the
+  [Mortarworks Discord](https://discord.gg/FcyJtQF74K) or on [GitHub Issues](https://github.com/generalwrex/Scrollkeeper/issues) (they're synced, either one works).
 - **Like it?** You can [buy me a coffee](https://donorbox.org/generalwrex). Totally optional.
-- **Have an idea?** Post it in the
-  [comments on CurseForge](https://www.curseforge.com/wow/addons/scrollkeeper/comments) too.
+- **Have an idea?** Post it in #ideas on the [Mortarworks Discord](https://discord.gg/FcyJtQF74K) or on [GitHub Issues](https://github.com/generalwrex/Scrollkeeper/issues).
 
 ## Releasing
 
@@ -191,4 +189,4 @@ Everything but English was translated with AI, so fixes from native speakers are
 (Chinese only shows up on Chinese game clients, since other clients' fonts have no Chinese characters.)
 The files are in `Locales/` (one line per piece of text: `L["English"] = "your translation"`).
 Keep the `%d` / `%s` codes, `|c...|r` colors and `|4one:many;` plurals as they are.
-Pull requests welcome on GitHub! Bugs and ideas go in the [comments on CurseForge](https://www.curseforge.com/wow/addons/scrollkeeper/comments).
+Pull requests welcome on GitHub! Bugs and ideas go on the [Mortarworks Discord](https://discord.gg/FcyJtQF74K) or [GitHub Issues](https://github.com/generalwrex/Scrollkeeper/issues).
